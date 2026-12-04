@@ -176,6 +176,8 @@ The security headers in `app/_headers` are sent by Cloudflare, so they only appl
 
 ## Project structure
 
+**Only `app/` is deployed. Everything else stays in the repository.**
+
 ```
 nonprofit-policy-builder/
 ├── app/                        # Everything the live site needs
@@ -202,8 +204,6 @@ nonprofit-policy-builder/
 ├── README.md                   # This file
 └── SECURITY.md                 # How to report a security problem
 ```
-
-**Only `app/` is deployed. Everything else stays in the repository.**
 
 ## How it was built
 
