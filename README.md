@@ -18,7 +18,7 @@
 <table>
   <tr>
     <td valign="middle"><a href="assets/app-full-page.png"><img src="assets/app-screenshot.png" width="640" alt="The Nonprofit Policy Builder: the questionnaire on the left, the walkthrough video at the top right, and the tailored Data Protection Policy with its tailored text highlighted"></a></td>
-    <td valign="middle" align="center"><em>The app with its sample answers.</em><br><br><em>Click the picture to see the whole page.</em></td>
+    <td valign="middle" align="center"><em>The app with its sample answers.</em><br><em>The sample organization is fictional.</em><br><br><strong>Click the picture to see the whole page.</strong></td>
   </tr>
 </table>
 
