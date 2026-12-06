@@ -78,7 +78,7 @@ details.start summary:focus-visible{outline:2px solid var(--accent);outline-offs
 .start-body ul{padding-left:1.2em;margin:4px 0}
 .start-body li{margin:3px 0}
 .start-body p{margin:6px 0}
-.start-body p.start-help{font-size:18px;margin-top:14px}
+.start-body p.start-help{font-size:18px;margin-top:4px}
 .start-body p.start-close{margin-top:14px;text-align:center}
 #startClose{font-size:12px;padding:4px 8px;position:relative;left:-16px} /* true center looks right of center under the ragged text, so it sits 16px left */
 .gather{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:4px 24px}
@@ -174,9 +174,11 @@ article.paper{background:var(--paper);border:1px solid var(--line);border-radius
 article.paper h2{font-family:var(--f-display);font-weight:700;font-size:26px;line-height:1.15;margin:0 0 4px;text-wrap:balance}
 .docmeta{display:grid;grid-template-columns:repeat(auto-fit,minmax(10rem,1fr));gap:4px 18px;font-family:var(--f-mono);font-size:12px;color:var(--muted);border-block:1px solid var(--line);padding-block:10px;margin:14px 0 20px}
 .docmeta.v{grid-template-columns:repeat(auto-fit,minmax(8rem,1fr))} /* with a version: five items */
-/* five items on one line wherever the document is wide enough (and always in print): wider name columns, a narrow version column */
-@media print,(min-width:1100px),(min-width:700px) and (max-width:860px){.docmeta.v{grid-template-columns:minmax(0,1.4fr) minmax(0,1.4fr) minmax(0,1fr) minmax(0,1fr) minmax(0,.7fr)}
-  .docmeta.sheet{grid-template-columns:minmax(0,1fr) minmax(0,1fr) max-content max-content;column-gap:24px}} /* Incident Contact List: dates take only their width, so the name and owner have room for one line */
+/* one line wherever the document is wide enough (and always in print): the dates (and the version) take only their width, and the name and owner get room in proportion to their length */
+@media print,(min-width:1100px),(min-width:700px) and (max-width:860px){
+  .docmeta{grid-template-columns:auto auto max-content max-content;column-gap:24px}
+  .docmeta.v{grid-template-columns:auto auto max-content max-content max-content}
+}
 .docmeta b{display:block;font-weight:500;color:var(--ink);font-size:13px}
 .maps{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
 .chip{font-family:var(--f-mono);font-size:11px;border:1px solid var(--line);border-radius:4px;padding:2px 6px;color:var(--muted)}
@@ -390,7 +392,9 @@ footer.foot{border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
           <p>The policies refer to each other. For example, Acceptable Use points to the Passwords &amp; MFA Policy, and the Onboarding Checklist points to the Security Awareness and Training Policy. <strong class="warn">If you don't adopt a policy, the others may still mention it, so edit those references after you copy them.</strong> The framework mappings assume you adopt all six. If you don't need the framework labels at the top of each policy and form, you can delete them after you copy the document.</p>
           <h2>Based on recognized security standards</h2>
           <p>Each document is linked to the parts of two trusted frameworks that it supports: the <span data-fw="cis"></span> from the Center for Internet Security (Implementation Group 1, the starter set for small organizations) and the <span data-fw="csf"></span> from the U.S. National Institute of Standards and Technology (NIST). That helps show a board, funder or insurer that your policies follow recognized guidance. Using them does not make you certified or compliant, because a policy only says what you plan to do. What counts is following it day to day. You may also have to meet other rules, such as state privacy laws or grant requirements.</p>
-          <p class="start-help"><a href="how.html" target="_blank" rel="noopener">How this app works: frameworks, privacy and security</a> (opens in a new tab)</p>
+          <h2>More help</h2>
+          <p class="start-help"><a href="how.html" target="_blank" rel="noopener">How this app works</a> (opens in a new tab)</p>
+          <p>The app's help page. It explains what the framework labels mean, what happens to your answers, how to print and copy the documents, and how the app is protected. It also explains how to download the app, report a problem, and who maintains it.</p>
           <p class="start-close"><button type="button" class="btn primary" id="startClose">Close this section</button></p>
         </div>
       </details>
@@ -524,7 +528,7 @@ footer.foot{border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
 <footer class="foot">
   <div class="foot-inner">
     <p><strong>Privacy:</strong> Your answers stay in your browser. This page loads no outside fonts, trackers or scripts and sends nothing over the internet. Closing the tab erases your answers.</p>
-    <p>Version 1.1.0 · Template wording last reviewed November 2026<br>Mapped to <span data-fw="cis"></span> (Implementation Group 1) and the <span data-fw="nist"></span></p>
+    <p>Version 1.2.0 · Template wording last reviewed November 2026<br>Mapped to <span data-fw="cis"></span> (Implementation Group 1) and the <span data-fw="nist"></span></p>
     <p class="foot-links"><a href="how.html" target="_blank" rel="noopener">How this app works</a>&nbsp;· <a href="how.html#source" target="_blank" rel="noopener">Source code</a>&nbsp;· <a href="how.html#latest" target="_blank" rel="noopener">Latest version</a>&nbsp;· <a href="how.html#terms" target="_blank" rel="noopener">Terms of Use</a>&nbsp;· <a href="how.html#license" target="_blank" rel="noopener">License</a>&nbsp;· <a href="how.html#problem" target="_blank" rel="noopener">Report a problem</a>&nbsp;· <a href="how.html#report" target="_blank" rel="noopener">Report a security flaw in the app</a>&nbsp;· <a href="how.html#about" target="_blank" rel="noopener">Who maintains this</a></p>
     <p class="foot-legal">Nonprofit Policy Builder © 2026 SBecraft · Free for nonprofits to use · <span>Not legal advice</span></p>
   </div>

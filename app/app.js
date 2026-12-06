@@ -55,6 +55,13 @@ function read(){
   const tv = s => s ? t(s) : '';
   const v = id => t(esc($(id).value.trim() || '—'));
   const typed = id => tv(esc($(id).value.trim()));
+  // "Name, Title" for the details row: the name and comma on one line, the whole title on the next (its spaces can't break)
+  const twoLine = id => {
+    const raw = $(id).value.trim(), i = raw.indexOf(',');
+    if(!raw) return t('—');
+    if(i < 0) return t(esc(raw));
+    return t(esc(raw.slice(0, i + 1)) + '<br>' + esc(raw.slice(i + 1).trim()).replace(/ /g, '&nbsp;'));
+  };
   const d = $('date').value ? new Date($('date').value + 'T12:00:00') : today;
   const review = new Date(d); review.setFullYear(d.getFullYear()+1);
   const check = new Date(d); check.setMonth(d.getMonth()+3);
@@ -63,6 +70,7 @@ function read(){
   const p = $('platform').value;
   return {
     org:v('org'), owner:v('owner'), contact:v('contact'),
+    ownerLines:twoLine('owner'), contactLines:twoLine('contact'), // details rows only
     backupLead:typed('backupLead') || v('owner'), // the policy owner stands in if left blank
     backupLeadGiven: $('backupLead').value.trim() !== '', // Backup and Recovery words it differently when blank
     version:typed('version'), // blank shows no version anywhere
@@ -90,20 +98,20 @@ function read(){
 
 // the version shows only in the details row (the policies and both checklists); the other forms have dates, review logs or, on the Policy Acknowledgment Form, a column for it
 const versionItem = a => a.version ? `<div>Version<b>${a.version}</b></div>` : '';
-function meta(a){
+function meta(a, ownerLabel = 'Policy owner'){ // the checklists say "Checklist owner"
   return `<div class="docmeta${a.version ? ' v' : ''}">
     <div>Organization<b>${a.org}</b></div>
-    <div>Policy owner<b>${a.owner}</b></div>
+    <div>${ownerLabel}<b>${a.ownerLines}</b></div>
     <div>Effective<b>${a.date}</b></div>
     <div>Next review<b>${a.review}</b></div>
     ${versionItem(a)}
   </div>`;
 }
 const chips = pol => `<div class="maps">${pol.maps.map(m=>`<span class="chip">${m}</span>`).join('')}</div>`;
-function head(a, pol, title){
+function head(a, pol, title, ownerLabel){
   return `<div class="eyebrow">${a.org}</div>
   <h2>${title}</h2>
-  ${chips(pol)}${meta(a)}`;
+  ${chips(pol)}${meta(a, ownerLabel)}`;
 }
 const BLANK = '____________________';
 // "Dana Ortiz, Operations Manager" needs a closing comma mid-sentence; a name alone does not
@@ -633,9 +641,9 @@ contacts(a, pol){
   return `<div class="onepage"><div class="eyebrow pages"><span>${a.org} · Confidential</span><span class="pageno">1 of 2</span></div>
   <h2>Incident Contact List</h2>
   ${chips(pol)}
-  <div class="docmeta sheet">
+  <div class="docmeta">
     <div>Organization<b>${a.org}</b></div>
-    <div>List owner<b>${a.contact}</b></div>
+    <div>List owner<b>${a.contactLines}</b></div>
     <div>Last verified<b>${a.date}</b></div>
     <div>Next check<b>${a.check}</b></div>
   </div>
@@ -702,7 +710,7 @@ onboard(a, pol){
     a.devices ? 'If you issue them an organization device, record it in the Asset Inventory.' : '',
     a.byod ? t(`If they use a personal device: confirm screen lock, automatic updates and encryption are on${a.devices ? ', and record it in the Asset Inventory as Personal' : ''}.`) : '',
   ];
-  return '<div class="onepage">' + head(a, pol, 'Onboarding Checklist') + `
+  return '<div class="onepage">' + head(a, pol, 'Onboarding Checklist', 'Checklist owner') + `
   <p class="note">${PASSWORD_NOTE}</p>
   <p>Use this list for anyone who joins (${who}). Finish it before they start working with organization accounts or donor information.</p>
   ${cardTable('steps', stepCols, steps(list))}
@@ -731,7 +739,7 @@ offboard(a, pol){
     a.devices ? `Update the Asset Inventory: mark returned devices${a.byod ? t(', enter the date removed for their personal devices,') : ''} and remove them as an admin on any system.`
       : t('Update the Asset Inventory: remove them as an admin on any system.'),
   ];
-  return '<div class="onepage">' + head(a, pol, 'Offboarding Checklist') + `
+  return '<div class="onepage">' + head(a, pol, 'Offboarding Checklist', 'Checklist owner') + `
   <p class="note">${PASSWORD_NOTE}</p>
   <p>Use this list whenever anyone leaves (${who}). Finish it ${offboardWindow(a)}.</p>
   ${cardTable('steps', stepCols, steps(list))}
@@ -945,6 +953,23 @@ function pasteHTML(html){
       [...m.children].map(d => `<td style="padding:4px 6px;vertical-align:top;font-size:10pt"><span style="font-size:8pt;color:#444444">${esc(d.firstChild.textContent)}</span><br><b>${d.querySelector('b').innerHTML}</b></td>`).join('')
     }</tr></table>`;
   });
+  // The framework labels are inline boxes on screen; Word drops their spacing, so they run together or lose their borders.
+  // Each label becomes a bordered cell with a spacer cell between, in rows that fit a Word page (about 100 characters of 8pt Consolas, tested in Word).
+  // A tiny paragraph between rows keeps Word from merging the tables into one.
+  box.querySelectorAll('.maps').forEach(m => {
+    const labels = [...m.querySelectorAll('.chip')].map(c => c.textContent);
+    if(!labels.length){ m.remove(); return; }
+    const rows = [[]]; let used = 0;
+    labels.forEach(l => {
+      const w = l.length + 4; // the label plus its padding and the spacer
+      if(rows.at(-1).length && used + w > 100){ rows.push([]); used = 0; }
+      rows.at(-1).push(l); used += w;
+    });
+    const cell = l => `<td nowrap style="border:1px solid #bbbbbb;padding:1pt 4pt;font-family:Consolas,monospace;font-size:8pt;color:#444444;white-space:nowrap">${esc(l)}</td>`;
+    const gap = '<td style="border:none;padding:0;width:6pt;font-size:8pt">&nbsp;</td>';
+    m.outerHTML = rows.map(r => `<table style="border-collapse:collapse;border:none"><tr>${r.map(cell).join(gap)}</tr></table>`)
+      .join('<p style="margin:0;font-size:3pt;line-height:3pt">&nbsp;</p>') + '<p style="margin:0;font-size:4pt;line-height:4pt">&nbsp;</p>';
+  });
   // The Incident Contact List's top line keeps "# of #" at the right margin; Word ignores flex, so it becomes a two-cell table
   box.querySelectorAll('.eyebrow.pages').forEach(e => {
     const cell = 'padding:0;border:none;font-family:Consolas,monospace;font-size:8pt;letter-spacing:1px;text-transform:uppercase;color:#1d6b58';
@@ -1016,7 +1041,8 @@ function samplesIn(list){
   if(!left.length) return [];
   const a = read(), box = document.createElement('div');
   box.innerHTML = list.map(p => build[p.id](a,p)).join(' ');
-  const text = box.textContent;
+  box.querySelectorAll('br').forEach(br => br.replaceWith(' ')); // a two-line "Name,<br>Title" still matches its sample
+  const text = box.textContent.replace(/\s/g, ' '); // also turns the title's non-breaking spaces into plain ones
   return left.filter(f => text.includes(f.defaultValue));
 }
 let sampleNext = null, sampleFirst = null;
