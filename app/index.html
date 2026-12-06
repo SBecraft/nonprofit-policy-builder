@@ -173,6 +173,10 @@ details.multi summary:focus-visible{outline:2px solid var(--accent);outline-offs
 article.paper{background:var(--paper);border:1px solid var(--line);border-radius:0 0 4px 4px;padding:clamp(20px,4vw,48px);box-shadow:0 1px 0 var(--line),0 12px 30px -18px rgba(0,0,0,.25)}
 article.paper h2{font-family:var(--f-display);font-weight:700;font-size:26px;line-height:1.15;margin:0 0 4px;text-wrap:balance}
 .docmeta{display:grid;grid-template-columns:repeat(auto-fit,minmax(10rem,1fr));gap:4px 18px;font-family:var(--f-mono);font-size:12px;color:var(--muted);border-block:1px solid var(--line);padding-block:10px;margin:14px 0 20px}
+.docmeta.v{grid-template-columns:repeat(auto-fit,minmax(8rem,1fr))} /* with a version: five items */
+/* five items on one line wherever the document is wide enough (and always in print): wider name columns, a narrow version column */
+@media print,(min-width:1100px),(min-width:700px) and (max-width:860px){.docmeta.v{grid-template-columns:minmax(0,1.4fr) minmax(0,1.4fr) minmax(0,1fr) minmax(0,1fr) minmax(0,.7fr)}
+  .docmeta.sheet{grid-template-columns:minmax(0,1fr) minmax(0,1fr) max-content max-content;column-gap:24px}} /* Incident Contact List: dates take only their width, so the name and owner have room for one line */
 .docmeta b{display:block;font-weight:500;color:var(--ink);font-size:13px}
 .maps{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
 .chip{font-family:var(--f-mono);font-size:11px;border:1px solid var(--line);border-radius:4px;padding:2px 6px;color:var(--muted)}
@@ -365,6 +369,7 @@ footer.foot{border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
                 <li>Alternate incident contact's name, title, phone and email</li>
                 <li>Board chair's name</li>
                 <li>Where printed emergency copies will be kept</li>
+                <li>Your document version number, if you use one</li>
                 <li>Email platform, donor database, password manager and backup service</li>
                 <li>Yes/no: paid staff, volunteers, organization devices, personal devices, shared logins, high turnover, online donations, card payments, outside tech support, cyber insurance, backup service, office server or storage device, office Wi-Fi, client records, paper client records</li>
               </ul>
@@ -423,6 +428,7 @@ footer.foot{border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
         <label class="f">Board chair (name)<input type="text" id="boardChair" value="Grace Kim"></label>
         <label class="f">Where printed emergency copies are kept<small>For the Incident Response Plan and Incident Contact List, in case computers are locked.</small><input type="text" id="printPlace" value="the front office"></label>
         <label class="f">Policy effective date<input type="date" id="date"></label>
+        <label class="f">Document version (optional)<small>For example, 1.0. Raise it each time the board approves changes. Left blank, no version shows.</small><input type="text" id="version"></label>
       </fieldset>
 
       <fieldset>

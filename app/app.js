@@ -59,12 +59,13 @@ function read(){
   const review = new Date(d); review.setFullYear(d.getFullYear()+1);
   const check = new Date(d); check.setMonth(d.getMonth()+3);
   if(check.getDate() !== d.getDate()) check.setDate(0); // Nov 30 + 3 months = Feb 28, not Mar 2
-  const fmt = x => t(x.toLocaleDateString(undefined,{year:'numeric',month:'long',day:'numeric'}));
+  const fmt = x => t(x.toLocaleDateString('en-US',{year:'numeric',month:'2-digit',day:'2-digit'})); // 12/05/2026, the same on every computer
   const p = $('platform').value;
   return {
     org:v('org'), owner:v('owner'), contact:v('contact'),
     backupLead:typed('backupLead') || v('owner'), // the policy owner stands in if left blank
     backupLeadGiven: $('backupLead').value.trim() !== '', // Backup and Recovery words it differently when blank
+    version:typed('version'), // blank shows no version anywhere
     printPlace:typed('printPlace'), backupName:typed('backupName'),
     boardChair:typed('boardChair'), // Incident Contact List only; blank leaves a write-in space
     contactPhone:typed('contactPhone'), contactEmail:typed('contactEmail'),
@@ -87,12 +88,15 @@ function read(){
   };
 }
 
+// the version shows only in the details row (the policies and both checklists); the other forms have dates, review logs or, on the Policy Acknowledgment Form, a column for it
+const versionItem = a => a.version ? `<div>Version<b>${a.version}</b></div>` : '';
 function meta(a){
-  return `<div class="docmeta">
+  return `<div class="docmeta${a.version ? ' v' : ''}">
     <div>Organization<b>${a.org}</b></div>
     <div>Policy owner<b>${a.owner}</b></div>
     <div>Effective<b>${a.date}</b></div>
     <div>Next review<b>${a.review}</b></div>
+    ${versionItem(a)}
   </div>`;
 }
 const chips = pol => `<div class="maps">${pol.maps.map(m=>`<span class="chip">${m}</span>`).join('')}</div>`;
@@ -629,13 +633,13 @@ contacts(a, pol){
   return `<div class="onepage"><div class="eyebrow pages"><span>${a.org} · Confidential</span><span class="pageno">1 of 2</span></div>
   <h2>Incident Contact List</h2>
   ${chips(pol)}
-  <div class="docmeta">
+  <div class="docmeta sheet">
     <div>Organization<b>${a.org}</b></div>
-    <div>Sheet owner<b>${a.contact}</b></div>
+    <div>List owner<b>${a.contact}</b></div>
     <div>Last verified<b>${a.date}</b></div>
     <div>Next check<b>${a.check}</b></div>
   </div>
-  <p class="note"><b>Confidential:</b> Give this sheet only to people who may need it during an incident. Keep a printed copy at ${printedAt(a)}, in case email or files are locked. Store at least one printed copy of this contact list somewhere other than the primary office if practical. Print it double-sided so both pages stay together. <b>Call, don't email:</b> if email may be compromised, the attacker may be reading it.</p>
+  <p class="note"><b>Confidential:</b> Give this list only to people who may need it during an incident. Keep a printed copy at ${printedAt(a)}, in case email or files are locked. Store at least one printed copy of this contact list somewhere other than the primary office if practical. Print it double-sided so both pages stay together. <b>Call, don't email:</b> if email may be compromised, the attacker may be reading it.</p>
   <h3>People</h3>
   ${table(['Role','Name','Phone','After hours or other phone','Email'], [
     row('Incident lead', a.contact, a.contactPhone, '', a.contactEmail),
@@ -674,7 +678,7 @@ contacts(a, pol){
     row('State attorney general', '', 'Some data breaches must be reported here. Legal counsel confirms.'),
     row('CISA', 'cisa.gov/report', 'Ransomware and other cyber incidents (optional).'),
   ], ['30%','20%','50%'])}
-  <p><b>Keep it current:</b> Check every entry every three months, and whenever someone on this sheet leaves or a provider changes. If the incident lead or alternate incident contact changes, update the Incident Response Plan too.</p>
+  <p><b>Keep it current:</b> Check every entry every three months, and whenever someone on this list leaves or a provider changes. If the incident lead or alternate incident contact changes, update the Incident Response Plan too.</p>
   <h3>Verification log</h3>
   <p class="loghead">List owner: ${line(34)} Next check due: ${line(14)}</p>
   <div class="tablewrap"><table class="log">
@@ -743,7 +747,7 @@ ack(a, pol){
   <p>Each person signs this form when they join and again whenever a policy listed below changes. Make sure they initial every policy they received, then keep the signed form in their file.</p>
   <h3>Policies covered</h3>
   <p>The signer initials each policy they received and read. Leave rows blank for policies that don't apply to their role.</p>
-  ${cardTable('fill ack', ['Policy', 'Version or effective date', "Signer's initials"], rows)}
+  ${cardTable('fill ack', ['Policy', 'Version and/or Effective Date', "Signer's initials"], rows)}
   <h3>Acknowledgment</h3>
   <p>By signing below, I confirm that:</p>
   <ol>

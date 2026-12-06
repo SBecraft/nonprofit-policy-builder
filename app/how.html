@@ -7,7 +7,7 @@
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta name="description" content="How the Nonprofit Policy Builder works: its CIS Controls v8.1 and NIST CSF mappings, privacy (no sign-up, no tracking, nothing saved or sent online), printing and copying, and security.">
+<meta name="description" content="How the Nonprofit Policy Builder works: its CIS Controls v8.1 (Implementation Group 1) and NIST CSF mappings, privacy (no sign-up, no tracking, nothing saved or sent online), printing and copying, and security.">
 <style>
 /* Same palette and fonts as index.html. Keep the two in step when colors change. */
 :root{
@@ -28,13 +28,14 @@
 body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.6}
 .wrap{max-width:52rem;margin:0 auto;padding-inline:20px;padding-block:28px 56px}
 .eyebrow{font-family:var(--f-label);font-size:14px;color:var(--accent)}
-h1{font-family:var(--f-display);font-weight:600;font-size:clamp(26px,4vw,36px);line-height:1.1;margin:4px 0 8px}
+h1{font-family:var(--f-display);font-weight:600;font-size:clamp(26px,4vw,36px);line-height:1.1;margin:4px 0 16px}
 .lede{color:var(--muted);margin:0 0 8px}
-.back{font-family:var(--f-display);font-size:14px}
+.back{font-family:var(--f-display);font-size:14px;margin:8px 0}
 .totop{margin:24px 0 0;max-width:none;font-family:var(--f-display);font-size:14px;text-align:center} /* max-width:none: p's 70ch limit would pull it left of the boxes' center */
 h1#top:focus{outline:none} /* "Back to top" moves focus here so keyboard users start at the top; it is not a control */
 h1#top{scroll-margin-top:200px} /* so "Back to top" also shows the eyebrow line above the title (the page top) */
-nav.toc{display:flex;flex-wrap:wrap;gap:6px 16px;margin:18px 0 6px;font-family:var(--f-display);font-size:14px}
+h2.toc-head{font-family:var(--f-label);font-size:18px;font-weight:600;line-height:1.3;color:var(--accent);margin:20px 0 0} /* same look as the builder's section headings */
+nav.toc{display:flex;flex-wrap:wrap;gap:6px 16px;margin:8px 0 6px;font-family:var(--f-display);font-size:14px}
 section{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:clamp(18px,4vw,32px);margin-top:18px}
 h2{font-family:var(--f-display);font-size:22px;margin:0 0 8px}
 h3{font-family:var(--f-display);font-size:16px;font-weight:600;margin:18px 0 4px}
@@ -64,7 +65,7 @@ th{font-family:var(--f-label);font-size:13px;color:var(--muted);font-weight:600}
   :root:not([data-print]){
     --bg:#ffffff; --panel:#ffffff; --paper:#ffffff; --ink:#000000; --muted:#444444;
     --line:#bbbbbb; --accent:#1d6b58; --warn:#9a5b10; --mark:#fbeaa6; color-scheme:light }
-  nav.toc,.back,.totop{display:none}
+  nav.toc,h2.toc-head,.back,.totop{display:none}
   .wrap{padding:0;max-width:none}
   section{border:0;padding:0}
   table{min-width:0}
@@ -76,15 +77,18 @@ th{font-family:var(--f-label);font-size:13px;color:var(--muted);font-weight:600}
 </head>
 <body>
 <div class="wrap">
-  <div class="eyebrow">Nonprofit Policy Builder · Help</div>
+  <div class="eyebrow">Help for the Nonprofit Policy Builder</div>
   <h1 id="top" tabindex="-1">How this app works</h1>
-  <p class="lede">What the framework labels mean, what happens to your answers, and how the app is protected.</p>
-  <p class="back">If you opened this from the policy builder, close this tab to get back to your answers. <a href="index.html">Go to the policy builder</a></p>
+  <p class="lede">What the framework labels mean, what happens to your answers, how to print and copy the documents, and how the app is protected. It also explains how to download the app, report a problem, and who maintains it.</p>
+  <p class="back"><strong>Came from the policy builder?</strong> Your answers are still in that tab, with everything you've typed. Switch back to it, or close this tab.</p>
+  <p class="back">Came here another way? <a href="index.html">Open the policy builder</a></p>
 
-  <nav class="toc" aria-label="On this page">
+  <h2 class="toc-head" id="contents">Contents:</h2>
+  <nav class="toc" aria-labelledby="contents">
     <a href="#frameworks">Framework mappings</a>
     <a href="#privacy">Your answers and privacy</a>
     <a href="#printing">Printing and copying</a>
+    <a href="#versions">Version numbers</a>
     <a href="#devices">Works on any device</a>
     <a href="#security">Security</a>
     <a href="#terms">Terms of Use</a>
@@ -217,6 +221,23 @@ th{font-family:var(--f-label);font-size:13px;color:var(--muted);font-weight:600}
     <p class="note"><b>The Incident Contact List is confidential.</b> It may hold personal phone numbers and insurance details. Give it only to people who need it during an incident, and keep a printed copy somewhere easy to reach in case email or files are locked.</p>
   </section>
 
+  <section id="versions">
+    <h2>Version numbers</h2>
+    <p>"Document version" is optional. Leave it blank and no version shows on any document.</p>
+    <p>If you fill it in, it shows on:</p>
+    <ul>
+      <li>the six policies, in the details at the top</li>
+      <li>the Onboarding and Offboarding Checklists</li>
+    </ul>
+    <p>It doesn't show on:</p>
+    <ul>
+      <li><strong>the Asset Inventory and the Incident Contact List.</strong> These are working records that change often. Their review dates and logs show how current they are.</li>
+      <li><strong>the Policy Acknowledgment Form.</strong> Its chart already has a "Version and/or Effective Date" column, filled in by hand for each policy the person received.</li>
+      <li><strong>the Framework Summary.</strong> Its date matches it to the policies. It already names the framework versions, the <span data-fw="cis"></span> (Implementation Group 1) and the <span data-fw="nist"></span>, so another version number could be confusing.</li>
+    </ul>
+    <p><strong>You can change it after you copy or save.</strong> In your copy, the version is ordinary text, so you can edit it in Word or Google Docs like any other detail. Raise it each time your board approves changes, and use the same number on every document in the set.</p>
+  </section>
+
   <section id="devices">
     <h2>Works on any device</h2>
     <ul>
@@ -253,7 +274,7 @@ th{font-family:var(--f-label);font-size:13px;color:var(--muted);font-weight:600}
       <li><strong>Dependency check (November 8, 2026).</strong> The app uses no third-party code, libraries, fonts or packages, so there are no outside parts to scan for weaknesses or keep up to date.</li>
       <li><strong>Source code scan (November 8, 2026).</strong> Semgrep, an automated code scanner, ran 130 security rules and found nothing. Every place the code adds text to the page was also checked by hand: everything you type is made safe first.</li>
       <li><strong>Automatic code scanning (since November 10, 2026).</strong> GitHub's CodeQL scanner checks the app's code each time it changes, and once a week. Its first scan, on November 10, found nothing. GitHub also warns if an outside package with known weaknesses is ever added (there are none today), and blocks passwords and keys from being uploaded by mistake.</li>
-      <li><strong>Script injection (November 8, 2026).</strong> Five well-known attack strings were typed into each of the 14 text boxes and checked in all twelve documents, the print tab and copied text. None ran; each one showed up as plain text.</li>
+      <li><strong>Script injection (November 8, 2026).</strong> Five well-known attack strings were typed into each of the 14 text boxes and checked in all twelve documents, the print tab and copied text. None ran; each one showed up as plain text. Run again on December 5, 2026, after the document version box was added (15 text boxes), with the same result.</li>
       <li><strong>Automated attack scan (November 8, 2026).</strong> OWASP ZAP, a free security scanner, attacked a copy of the app on a test computer and found no weaknesses in the app.</li>
       <li><strong>AI-assisted code review (November 8, 2026).</strong> A second review of the code found no problems. It did suggest three small ways to tighten the site's security settings. Two have been made. The third was reviewed and left as it is, because the risk is very low and changing it could break the printed layouts. All three were re-tested on the live site on November 10, and the two changes are in place.</li>
       <li><strong>Security settings on the live site (November 11, 2026).</strong> Free scanners checked the site's security settings and its encrypted connection on Cloudflare. It scored A+ on SecurityHeaders.com, Mozilla HTTP Observatory and Qualys SSL Labs, and Google's CSP Evaluator found no serious problems.</li>
