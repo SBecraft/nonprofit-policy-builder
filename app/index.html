@@ -17,6 +17,8 @@
   --f-display:"Segoe UI Variable Display", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
   --f-body:Charter, "Bitstream Charter", Cambria, Georgia, "Times New Roman", serif;
   --f-mono:ui-monospace, "Cascadia Mono", Consolas, Menlo, monospace;
+  /* screen labels: a DIN-style "signage" face, like the lettering on official forms; system fonts only */
+  --f-label:Bahnschrift, "DIN Alternate", "DIN Next", "Avenir Next", "Segoe UI", system-ui, sans-serif;
 }
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
   --bg:#101615; --panel:#161e1d; --paper:#1b2423; --ink:#e2eae8; --muted:#94a6a2;
@@ -32,7 +34,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);fo
 header.top{margin-bottom:24px}
 /* walkthrough video: below the "Before you start" panel by default; beside the intro when both fit at their normal sizes */
 .walk{width:480px;max-width:100%;margin:16px 0 0}
-.walk figcaption{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-family:var(--f-mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:6px} /* same style as the POLICIES label */
+.walk figcaption{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-family:var(--f-label);font-size:14px;color:var(--muted);margin-bottom:6px}
 .walk video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:var(--panel);border:1px solid var(--line);border-radius:8px}
 .walk-big{flex:none;font:inherit;letter-spacing:inherit;text-transform:inherit;color:var(--accent);background:none;border:0;padding:0;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
 .walk-big:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
@@ -56,6 +58,7 @@ header.top{margin-bottom:24px}
 }
 @media (max-width:860px){.walk{width:100%}}
 .eyebrow{font-family:var(--f-mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+header.top .eyebrow{font-family:var(--f-label);font-size:14px;letter-spacing:0;text-transform:none} /* the page's own top line; the documents keep theirs */
 .eyebrow.pages{display:flex;justify-content:space-between;align-items:baseline;gap:16px} /* Incident Contact List: "# of #" at the right margin */
 .pageno{flex:none;white-space:nowrap}
 .pagetwo{margin-top:28px;padding-top:14px;border-top:1px dashed var(--line)} /* Incident Contact List page 2; a new page in print */
@@ -80,11 +83,12 @@ details.start summary:focus-visible{outline:2px solid var(--accent);outline-offs
 #startClose{font-size:12px;padding:3px 8px;position:relative;left:-16px} /* true center looks right of center under the ragged text, so it sits 16px left */
 .gather{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:4px 24px}
 .hint{color:var(--muted);font-size:13px}
-a{color:var(--accent)}
+a{color:var(--accent);text-decoration-thickness:1px;text-underline-offset:.2em}
+a:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:2px}
 .totop{margin:0;font-size:13px;font-family:var(--f-display);text-align:center}
 .totop.page-end{padding:0 16px 14px} /* above the footer border */
 fieldset:has(> .clear-all){position:relative}
-.clear-all{position:absolute;top:-28px;right:0;font-size:15px;font-family:var(--f-display);color:var(--accent);background:none;border:0;padding:0;cursor:pointer;text-decoration:underline}
+.clear-all{position:absolute;top:-31px;right:0;font-size:15px;font-family:var(--f-display);color:var(--accent);background:none;border:0;padding:0;cursor:pointer;text-decoration:underline}
 .clear-all:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 h1#top:focus{outline:none} /* focused by "Back to top" so keyboard users start there; it is not a control */
 .grid{display:grid;grid-template-columns:minmax(0,21rem) minmax(0,1fr);gap:24px;align-items:start}
@@ -103,7 +107,7 @@ form.q{background:var(--panel);border:1px solid var(--line);border-radius:10px;p
 fieldset{border:0;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
 fieldset:has(+ fieldset){border-bottom:1px solid var(--line);padding-bottom:24px} /* divider between questionnaire sections; a top border would run through the legend */
 fieldset + fieldset{margin-top:6px}
-legend{font-family:var(--f-mono);font-size:14px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);padding:0;margin-bottom:8px}
+legend{font-family:var(--f-label);font-size:18px;font-weight:600;line-height:1.3;color:var(--accent);padding:0;margin-bottom:8px}
 label.f{display:flex;flex-direction:column;gap:4px;font-family:var(--f-display);font-size:14px;font-weight:500}
 input[type=text],input[type=tel],input[type=email],input[type=date],select{font:inherit;font-family:var(--f-body);font-size:15px;font-weight:400;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:7px 9px;width:100%}
 input:focus-visible,select:focus-visible,button:focus-visible,article.paper:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
@@ -120,7 +124,7 @@ label.tg small[hidden]{display:none}
 .tabs{display:flex;flex-direction:column;padding:8px 8px 4px;border-bottom:1px solid var(--line)}
 .tabgroup{display:flex;flex-direction:column;gap:2px;min-width:0}
 .tabgroup+.tabgroup{border-top:1px solid var(--line);margin:4px -8px 0;padding:6px 8px 0}
-.tabgroup-label{font-family:var(--f-mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);padding-inline:7px}
+.tabgroup-label{font-family:var(--f-label);font-size:13px;color:var(--muted);padding-inline:4px}
 .tabgroup-tabs{display:flex;gap:2px;overflow-x:auto;scrollbar-width:thin}
 .tabgroup-tabs.more{-webkit-mask-image:linear-gradient(to right,#000 calc(100% - 40px),transparent);mask-image:linear-gradient(to right,#000 calc(100% - 40px),transparent)}
 .tab{flex:none;font-family:var(--f-display);font-weight:500;font-size:14px;white-space:nowrap;border:0;border-bottom:2px solid transparent;background:none;color:var(--ink);padding:6px 4px;cursor:pointer}
@@ -153,7 +157,7 @@ details.multi summary::-webkit-details-marker{display:none}
 details.multi summary::after{content:" \25BE"}
 details.multi summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .menu{position:absolute;right:0;top:calc(100% + 6px);z-index:10;width:17rem;max-width:calc(100vw - 32px);background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:14px;display:flex;flex-direction:column;gap:12px;box-shadow:0 12px 30px -12px rgba(0,0,0,.35)}
-.menu-head{display:flex;justify-content:space-between;gap:8px;font-family:var(--f-mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.menu-head{display:flex;justify-content:space-between;gap:8px;font-family:var(--f-label);font-size:14px;color:var(--muted)}
 .picks{display:flex;flex-direction:column;gap:8px}
 .menu-actions{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
 .link{font:inherit;text-transform:none;letter-spacing:0;background:none;border:0;padding:0;color:var(--accent);cursor:pointer;text-decoration:underline}
@@ -164,7 +168,7 @@ details.multi summary:focus-visible{outline:2px solid var(--accent);outline-offs
 .hl input:checked+.track{background:var(--accent)}
 .hl input:checked+.track::after{transform:translateX(16px)}
 .hl input:focus-visible+.track{outline:2px solid var(--accent);outline-offset:2px}
-.status{font-family:var(--f-mono);font-size:12px;color:var(--accent);text-align:right;max-width:22rem} /* sits just left of Print */
+.status{font-family:var(--f-label);font-size:14px;color:var(--accent);text-align:right;max-width:22rem} /* sits just left of Print */
 
 article.paper{background:var(--paper);border:1px solid var(--line);border-radius:0 0 4px 4px;padding:clamp(20px,4vw,48px);box-shadow:0 1px 0 var(--line),0 12px 30px -18px rgba(0,0,0,.25)}
 article.paper h2{font-family:var(--f-display);font-weight:700;font-size:26px;line-height:1.15;margin:0 0 4px;text-wrap:balance}

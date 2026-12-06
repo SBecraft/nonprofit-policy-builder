@@ -1197,7 +1197,7 @@ document.querySelectorAll('.clear-all').forEach(btn => btn.addEventListener('cli
   clearSet = btn.closest('fieldset');
   const name = document.createElement('span'); // the quoted section name never splits across lines
   name.className = 'nowrap';
-  name.textContent = `"${clearSet.querySelector('legend').textContent.toUpperCase()}"?`;
+  name.textContent = `"${clearSet.querySelector('legend').textContent}"?`;
   $('clearAskTitle').replaceChildren('Clear all answers in ', name);
   $('clearAsk').returnValue = '';
   $('clearAsk').showModal();
