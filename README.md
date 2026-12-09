@@ -78,7 +78,7 @@ After gathering information about their organization, nonprofits answer a few qu
 ## Works on any device
 
 - **Computers, tablets and phones.** The app works in any up-to-date browser. On a phone or a narrow window, the questions sit above the document and the whole page scrolls, and wide tables turn into stacked cards. It has been checked on an iPhone. For printing and editing the documents, a computer is easier.
-- **Light and dark mode.** Both pages follow your device's light or dark setting. Printed documents always use dark text on a white background.
+- **Light and dark mode.** Both pages follow your device's light or dark setting. The policies and forms always look like paper, dark text on white, on screen and when printed.
 - **Accessibility.** Every question has a label. The document tabs work with the arrow keys, Home and End. The highlight switch and the "Watch larger" button tell screen readers whether they are on, and pop-up boxes keep keyboard focus until they close. The app has not yet been formally tested for accessibility (with a screen reader or against the WCAG guidelines). If something doesn't work for you, please [report it](../../issues).
 
 ## Framework mappings

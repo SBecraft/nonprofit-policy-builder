@@ -13,6 +13,7 @@
 :root{
   --bg:#e9eeec; --panel:#f6f8f7; --paper:#ffffff; --ink:#1b2726; --muted:#596a67;
   --line:#cfd8d5; --accent:#1d6b58; --accent-ink:#ffffff; --mark:#fbeaa6; --warn:#9a5b10;
+  --focus:#1d6b58; /* the page's focus ring color; the paper keeps its light colors, so its own ring uses this */
   --scrim:rgba(0,0,0,.8); /* behind the enlarged video; the same in both themes */
   --mark-bg:#1d6b58;--mark-page:#ffffff;--mark-fold:#bcd9cf; /* the title's mark: favicon.svg's colors, the same in both themes */
   --f-display:"Segoe UI Variable Display", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
@@ -23,10 +24,10 @@
 }
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
   --bg:#101615; --panel:#161e1d; --paper:#1b2423; --ink:#e2eae8; --muted:#94a6a2;
-  --line:#2c3b39; --accent:#5ec2a5; --accent-ink:#0d1a17; --mark:rgba(245,205,80,.24); --warn:#e3a95a; color-scheme:dark }}
+  --line:#2c3b39; --accent:#5ec2a5; --accent-ink:#0d1a17; --mark:rgba(245,205,80,.24); --warn:#e3a95a; --focus:#5ec2a5; color-scheme:dark }}
 :root[data-theme="dark"]{
   --bg:#101615; --panel:#161e1d; --paper:#1b2423; --ink:#e2eae8; --muted:#94a6a2;
-  --line:#2c3b39; --accent:#5ec2a5; --accent-ink:#0d1a17; --mark:rgba(245,205,80,.24); --warn:#e3a95a; color-scheme:dark }
+  --line:#2c3b39; --accent:#5ec2a5; --accent-ink:#0d1a17; --mark:rgba(245,205,80,.24); --warn:#e3a95a; --focus:#5ec2a5; color-scheme:dark }
 
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.55}
@@ -125,7 +126,8 @@ fieldset + fieldset{margin-top:6px}
 legend{font-family:var(--f-label);font-size:18px;font-weight:600;line-height:1.3;color:var(--accent);padding:0;margin-bottom:8px}
 label.f{display:flex;flex-direction:column;gap:4px;font-family:var(--f-display);font-size:14px;font-weight:500}
 input[type=text],input[type=tel],input[type=email],input[type=date],select{font:inherit;font-family:var(--f-body);font-size:15px;font-weight:400;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:8px 10px;width:100%}
-input:focus-visible,select:focus-visible,button:focus-visible,article.paper:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+input:focus-visible,select:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+article.paper:focus-visible{outline:2px solid var(--focus);outline-offset:2px} /* --focus, because the paper's own --accent stays the light-mode green */
 label.tg{display:flex;gap:10px;align-items:flex-start;font-family:var(--f-display);font-size:14px;font-weight:500;cursor:pointer}
 label.tg input{margin-top:3px;accent-color:var(--accent);width:16px;height:16px;flex:none}
 label.tg small,label.f small{display:block;font-family:var(--f-body);font-weight:400;color:var(--muted);font-size:13px}
@@ -185,7 +187,8 @@ details.multi summary:focus-visible{outline:2px solid var(--accent);outline-offs
 .hl input:focus-visible+.track{outline:2px solid var(--accent);outline-offset:2px}
 .status{font-family:var(--f-label);font-size:14px;color:var(--accent);text-align:right;max-width:22rem} /* sits just left of Print */
 
-article.paper{background:var(--paper);border:1px solid var(--line);border-radius:0 0 4px 4px;padding:clamp(20px,4vw,48px);box-shadow:0 1px 0 var(--line),0 12px 30px -18px rgba(0,0,0,.25)}
+/* The document is always a white sheet with dark text, as in light mode and print, even when the rest of the page is dark (December 9, 2026, the user's request): the paper carries its own copy of the light colors */
+article.paper{--bg:#e9eeec; --panel:#f6f8f7; --paper:#ffffff; --ink:#1b2726; --muted:#596a67; --line:#cfd8d5; --accent:#1d6b58; --accent-ink:#ffffff; --mark:#fbeaa6; --warn:#9a5b10; color:var(--ink); color-scheme:light;background:var(--paper);border:1px solid var(--line);border-radius:0 0 4px 4px;padding:clamp(20px,4vw,48px);box-shadow:0 1px 0 var(--line),0 12px 30px -18px rgba(0,0,0,.25)}
 article.paper h2{font-family:var(--f-display);font-weight:700;font-size:26px;line-height:1.15;margin:0 0 4px;text-wrap:balance}
 .docmeta{display:grid;grid-template-columns:repeat(auto-fit,minmax(10rem,1fr));gap:4px 18px;font-family:var(--f-mono);font-size:12px;color:var(--muted);border-block:1px solid var(--line);padding-block:10px;margin:14px 0 20px}
 .docmeta.v{grid-template-columns:repeat(auto-fit,minmax(8rem,1fr))} /* with a version: five items */
