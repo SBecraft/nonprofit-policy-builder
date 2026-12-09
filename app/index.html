@@ -14,6 +14,7 @@
   --bg:#e9eeec; --panel:#f6f8f7; --paper:#ffffff; --ink:#1b2726; --muted:#596a67;
   --line:#cfd8d5; --accent:#1d6b58; --accent-ink:#ffffff; --mark:#fbeaa6; --warn:#9a5b10;
   --scrim:rgba(0,0,0,.8); /* behind the enlarged video; the same in both themes */
+  --mark-bg:#1d6b58;--mark-page:#ffffff;--mark-fold:#bcd9cf; /* the title's mark: favicon.svg's colors, the same in both themes */
   --f-display:"Segoe UI Variable Display", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
   --f-body:Charter, "Bitstream Charter", Cambria, Georgia, "Times New Roman", serif;
   --f-mono:ui-monospace, "Cascadia Mono", Consolas, Menlo, monospace;
@@ -90,6 +91,12 @@ a:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius
 fieldset:has(> .clear-all){position:relative}
 .clear-all{position:absolute;top:-31px;right:0;font-size:15px;font-family:var(--f-display);color:var(--accent);background:none;border:0;padding:0;cursor:pointer;text-decoration:underline}
 .clear-all:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+header.top .brand-row{display:flex;gap:12px;align-items:center;margin:4px 0 6px}
+header.top .brand-row h1{margin:0}
+header.top .eyebrow{padding-left:42px} /* lines up with the title text, past the mark */
+.brand-mark{width:30px;height:30px;flex-shrink:0} /* the same drawing as favicon.svg; change both together */
+.bm-bg{fill:var(--mark-bg)}.bm-page{fill:var(--mark-page)}.bm-fold{fill:var(--mark-fold)}.bm-check{fill:none;stroke:var(--mark-bg);stroke-width:6.5;stroke-linecap:round;stroke-linejoin:round}
+@media (max-width:640px){header.top .eyebrow{padding-left:0}}
 h1#top:focus{outline:none} /* focused by "Back to top" so keyboard users start there; it is not a control */
 .grid{display:grid;grid-template-columns:minmax(0,21rem) minmax(0,1fr);gap:24px;align-items:start}
 @media (max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
@@ -337,7 +344,13 @@ footer.foot{border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
   <header class="top">
     <div class="intro">
       <div class="eyebrow">Free security policies for small nonprofits</div>
-      <h1 id="top" tabindex="-1">Nonprofit Policy Builder</h1>
+      <div class="brand-row">
+        <!-- The same drawing as favicon.svg, so the title's mark matches the tab icon. -->
+        <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+          <rect class="bm-bg" width="64" height="64" rx="14"/><path class="bm-page" d="M18 9h21l11 11v34a3 3 0 0 1-3 3H18a3 3 0 0 1-3-3V12a3 3 0 0 1 3-3z"/><path class="bm-fold" d="M39 9l11 11h-8a3 3 0 0 1-3-3z"/><path class="bm-check" d="M22 37l7.5 7.5L43 30"/>
+        </svg>
+        <h1 id="top" tabindex="-1">Nonprofit Policy Builder</h1>
+      </div>
       <p class="lede">Answer a few questions about how your organization works, and six plain-English security policies and six forms are tailored to match your answers. Change an answer and every document updates instantly. Built for small nonprofits, including organizations with volunteers, shared logins and frequent turnover. Your answers stay in your browser. This app never saves them or sends them over the internet. Once you print, copy or save, handle the documents like any other internal records.</p>
       <p class="disclaimer"><strong>Not legal advice.</strong> These are starting templates. Adjust them to fit your organization, have your board approve them, and ask a lawyer to review them, especially your state’s breach notification and record retention rules.</p>
     </div>
