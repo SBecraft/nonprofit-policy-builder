@@ -188,29 +188,31 @@ The security headers in `app/_headers` are sent by Cloudflare, so they only appl
 
 ```
 nonprofit-policy-builder/
-├── app/                        # Everything the live site needs
-│   ├── index.html              # The page and its styles (no JavaScript inside)
-│   ├── app.js                  # All of the app's logic
-│   ├── frameworks.js           # CIS and NIST version names, shared by both pages
-│   ├── how.html                # Help page: framework mappings, privacy, printing and security
-│   ├── _headers                # Cloudflare security headers (keep this exact name)
-│   ├── robots.txt              # Lets search engines list the site; asks AI training crawlers to stay out
-│   ├── sitemap.xml             # Lists the site's two pages for search engines
-│   ├── favicon.ico, favicon.svg, apple-touch-icon.png  # Browser tab and home-screen icons
+├── app/                                          # Everything the live site needs
+│   ├── index.html                                # The page and its styles (no JavaScript inside)
+│   ├── app.js                                    # All of the app's logic
+│   ├── frameworks.js                             # CIS and NIST version names, shared by both pages
+│   ├── how.html                                  # Help page: framework mappings, privacy, printing and security
+│   ├── _headers                                  # Cloudflare security headers (keep this exact name)
+│   ├── robots.txt                                # Lets search engines list the site; asks AI training crawlers to stay out
+│   ├── sitemap.xml                               # Lists the site's two pages for search engines
+│   ├── favicon.ico                               # Browser tab icon
+│   ├── favicon.svg                               # Browser tab icon, as a drawing that stays sharp at any size
+│   ├── apple-touch-icon.png                      # Home-screen icon for iPhone and iPad
 │   ├── Nonprofit_Policy_Builder_Walkthrough.mp4  # Two-minute video on how to use the page
-│   └── walkthrough-poster.jpg  # Still image shown on the video before it plays
+│   └── walkthrough-poster.jpg                    # Still image shown on the video before it plays
 ├── .github/ISSUE_TEMPLATE/
-│   └── problem-report.md       # Form for reporting a problem on GitHub
-├── assets/                     # Images and pages used by this README
-│   ├── app-screenshot.png      # The first screen, shown at the top of this file
-│   ├── app-full-page.png       # The whole page (opens when you click the screenshot)
-│   └── framework-labels.md     # The plain-English key to the framework labels
-├── .gitignore                  # Files kept out of the repository
-├── CLAUDE.md                   # Standing rules for Claude Code when working on this project
-├── LICENSE                     # Who may use the software and how
-├── NOTICE                      # Third-party, framework and legal notices
-├── README.md                   # This file
-└── SECURITY.md                 # How to report a security problem
+│   └── problem-report.md                         # Form for reporting a problem on GitHub
+├── assets/                                       # Images and pages used by this README
+│   ├── app-screenshot.png                        # The first screen, shown at the top of this file
+│   ├── app-full-page.png                         # The whole page (opens when you click the screenshot)
+│   └── framework-labels.md                       # The plain-English key to the framework labels
+├── .gitignore                                    # Files kept out of the repository
+├── CLAUDE.md                                     # Standing rules for Claude Code when working on this project
+├── LICENSE                                       # Who may use the software and how
+├── NOTICE                                        # Third-party, framework and legal notices
+├── README.md                                     # This file
+└── SECURITY.md                                   # How to report a security problem
 ```
 
 ## How it was built
