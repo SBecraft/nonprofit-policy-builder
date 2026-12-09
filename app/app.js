@@ -882,9 +882,9 @@ $('q').addEventListener('change', e => { // after render() has shown it, move in
   if(box && !$(box).hidden) $(box).focus();
 });
 $('q').addEventListener('submit', e => e.preventDefault());
-// Ask before leaving once anything has been changed: answers are never saved, so closing or refreshing erases them
+// Ask before leaving once anything has been changed since the page opened or answers were saved or opened: the app never stores answers, so closing or refreshing erases them
 let edited = false;
-$('q').addEventListener('input', () => { edited = true; });
+$('q').addEventListener('input', e => { if(e.target.id !== 'ansFile') edited = true; }); // choosing a file to import isn't an edit
 window.addEventListener('beforeunload', e => { if(edited){ e.preventDefault(); e.returnValue = ''; } });
 $('showT').addEventListener('change', e => $('paper').classList.toggle('show-tailored', e.target.checked));
 
@@ -1244,6 +1244,86 @@ $('clearAsk').addEventListener('close', () => {
   updateMore();
   boxes[0].focus();
 });
+
+
+// Export answers / Import answers ("Finish later"). The file is made and read on this computer: nothing is sent anywhere,
+// and the app itself still stores nothing. Only fields the questionnaire knows are read back, each checked for its type.
+const ANSWERS_APP = 'Nonprofit Policy Builder', ANSWERS_FORMAT = 1, ANSWERS_MAX_BYTES = 100000, ANSWER_MAX_LEN = 300;
+const answerFields = () => [...$('q').elements].filter(el => el.id && el.type !== 'file' && el.matches('input,select'));
+function saveAnswers(){
+  const answers = {};
+  answerFields().forEach(el => { answers[el.id] = el.type === 'checkbox' ? el.checked : el.value; });
+  const now = new Date(), pad = n => String(n).padStart(2, '0');
+  const day = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
+  const file = { app: ANSWERS_APP, format: ANSWERS_FORMAT, saved: day, answers };
+  const url = URL.createObjectURL(new Blob([JSON.stringify(file, null, 2)], { type: 'application/json' }));
+  const link = document.createElement('a');
+  link.href = url; link.download = `policy-builder-answers-${day}.json`;
+  document.body.append(link); link.click(); link.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  edited = false; // what is on screen is now in the file
+  flash('Exported your answers to a file.');
+}
+$('saveAns').addEventListener('click', saveAnswers);
+$('saveAnsEnd').addEventListener('click', saveAnswers);
+
+// Returns the checked answers ({id: value}), or a message saying why the file can't be used
+function checkAnswers(text){
+  let file;
+  try { file = JSON.parse(text); } catch { return null; }
+  if(!file || typeof file !== 'object' || Array.isArray(file) || file.app !== ANSWERS_APP || !Number.isInteger(file.format)) return null;
+  if(file.format > ANSWERS_FORMAT) return 'It was saved by a newer version of the Nonprofit Policy Builder. Open it in the latest version. Nothing was changed.';
+  const given = file.answers;
+  if(!given || typeof given !== 'object' || Array.isArray(given)) return null;
+  const good = {};
+  answerFields().forEach(el => {
+    if(!Object.hasOwn(given, el.id)) return;
+    const val = given[el.id];
+    if(el.type === 'checkbox'){ if(typeof val === 'boolean') good[el.id] = val; return; }
+    if(typeof val !== 'string' || val.length > ANSWER_MAX_LEN) return;
+    if(el.tagName === 'SELECT' && ![...el.options].some(o => o.value === val)) return;
+    if(el.type === 'date' && val && !/^\d{4}-\d{2}-\d{2}$/.test(val)) return;
+    good[el.id] = val;
+  });
+  return Object.keys(good).length ? good : null;
+}
+function showFileErr(msg){
+  $('fileErrText').textContent = msg || "It isn't an answers file exported from the Nonprofit Policy Builder, or it is damaged. Nothing was changed.";
+  $('fileErr').showModal();
+}
+let pendingAnswers = null;
+$('openAns').addEventListener('click', () => { $('ansFile').value = ''; $('ansFile').click(); });
+$('ansFile').addEventListener('change', async () => {
+  const f = $('ansFile').files[0];
+  if(!f) return;
+  if(f.size > ANSWERS_MAX_BYTES){ showFileErr(); return; }
+  let text;
+  try { text = await f.text(); } catch { showFileErr(); return; }
+  const checked = checkAnswers(text);
+  if(!checked || typeof checked === 'string'){ showFileErr(checked); return; }
+  pendingAnswers = checked;
+  $('openAskText').textContent = `The answers in "${f.name}" will replace everything in the questionnaire. Answers you haven't saved will be lost.`;
+  $('openAsk').returnValue = '';
+  $('openAsk').showModal();
+});
+$('openAsk').addEventListener('close', () => {
+  const answers = pendingAnswers; pendingAnswers = null;
+  if(!answers) return;
+  if($('openAsk').returnValue !== 'open'){ $('openAns').focus(); return; }
+  answerFields().forEach(el => {
+    if(!Object.hasOwn(answers, el.id)) return; // a field the file doesn't have keeps what is on screen
+    if(el.type === 'checkbox') el.checked = answers[el.id]; else el.value = answers[el.id];
+  });
+  // Both device boxes unticked can only come from "Clear all" in How you work, so restore that state instead of re-locking personal devices
+  devicesCleared = !$('devices').checked && !$('byod').checked;
+  edited = false; // what is on screen matches the file
+  render();
+  updateMore();
+  $('q').scrollTop = 0;
+  $('org').focus();
+  flash('Imported your answers.');
+});
+$('fileErr').addEventListener('close', () => $('openAns').focus());
 
 render();
 updateMore();

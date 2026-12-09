@@ -64,6 +64,8 @@ After gathering information about their organization, nonprofits answer a few qu
 
 **Version numbers.** An optional "Document version" answer, one number for the whole set, shows on the six policies and the Onboarding and Offboarding Checklists. It stays off the Asset Inventory and Incident Contact List, which are tracked by their dates and review logs, the Policy Acknowledgment Form, whose chart has its own "Version and/or Effective Date" column, and the Framework Summary, which its date matches to the policies. Left blank, no version shows. It can be edited in your copies like any other text.
 
+**Finish later.** Export a file to keep your answers, and import it later to continue. "Export answers", under "Finish later" at the top of the questionnaire (and again at its bottom), downloads your answers as a small JSON file on your computer. "Import answers" loads that file next time, after asking first. The app itself still keeps nothing.
+
 **Getting the policies out:**
 - Copy one document, or any combination, into Word or Google Docs with headings and tables intact. Add table rows there if you need more.
 - Print the document you're viewing, or several at once from the **More** menu. Print opens them in a new tab and brings up your browser's print dialog. When you print or cancel, that tab closes itself and you're back on the app with your answers still there, because the page holding them is never reloaded. The Incident Contact List takes two pages, so print it double-sided.
@@ -101,7 +103,8 @@ Every document is mapped to the **CIS Critical Security Controls v8.1** (Impleme
 
 ## Privacy
 
-- **Nothing is saved.** Answers live only in the open browser tab: no cookies, no local storage, no database. Closing or refreshing the tab erases them, and the browser asks you to confirm first.
+- **Nothing is saved by the app.** Answers live only in the open browser tab: no cookies, no local storage, no database. Closing or refreshing the tab erases them, and the browser asks you to confirm first.
+- **You can save them yourself.** "Export answers" downloads a small JSON file to your computer, and "Import answers" loads it later. The file is made and read on your computer and never sent anywhere. Importing a file reads only the answers the app knows, checks each one and ignores anything else. The file holds names and contact details, so keep it like the documents.
 - **Nothing is sent.** No server, accounts or logins. The app makes no network calls and loads no outside fonts, analytics or trackers.
 - **After you print, copy or save, your devices take over.** This app can’t protect documents after they leave this page. Print and save only on a trusted network, such as your organization’s network or a secured home network, not public Wi-Fi. Use a printer and storage you trust. Shared printers and folders that copy to the cloud, like OneDrive, Google Drive or Dropbox, may keep a copy. Pick up printouts right away, and save only to your organization’s account, not a personal one. Treat these documents like any other internal record.
 - **You can check this yourself.** Open the browser's developer tools, clear the Network tab, then fill in the form. No new requests appear. Entries from browser extensions aren't the app; a private window usually turns extensions off.
@@ -122,12 +125,13 @@ The app is a security tool, so it follows the practices it recommends:
 - **No third-party code:** no outside scripts, fonts or libraries, so there's no supply chain to tamper with. The host, Cloudflare, serves the pages exactly as they are in this repository, with nothing added.
 - **Other headers:** HSTS, `nosniff`, `Referrer-Policy: no-referrer`, a restrictive `Permissions-Policy` and `Cross-Origin-Opener-Policy: same-origin`.
 
-**Testing** (November 8 to 11, 2026, on a local copy unless noted; no problems in the code so far):
+**Testing** (November 8 to December 8, 2026, on a local copy unless noted; no problems in the code so far):
 
 - **Dependencies** (November 8, 2026): none. The app has no third-party code, libraries, fonts or package files and makes no network calls, so there is nothing for tools such as `npm audit` or Dependabot to scan. Dependabot alerts and Dependabot malware alerts are switched on anyway (November 10, 2026), so a package file added by mistake would be checked.
 - **Semgrep** (November 8, 2026): 130 rules (JavaScript, XSS, security audit, secrets, OWASP Top Ten), 0 findings. All 16 places the code inserts HTML were also reviewed by hand: every typed answer passes through `esc()` first.
 - **CodeQL** (GitHub code scanning, default setup, on GitHub, switched on November 10, 2026): scans the JavaScript on every push to `main` and once a week. First analysis (November 10, 2026): 0 alerts. Secret scanning and push protection are also on, so a password or key can't be pushed by mistake.
 - **Script injection** (November 8, 2026): the five payloads from the test plan were entered in each of the 14 text fields (70 checks) and checked across all 12 documents, the print tab and the copied HTML. All passed; every payload showed as plain text. The test ran without the site's security headers, so it checked the app's own escaping alone. Re-run on December 5, 2026, after the document version box was added: 15 text fields, 75 checks, all passed.
+- **Saved answers files** (December 8, 2026, local copy served as the live site with `app/_headers` applied): 28 checks. A saved file round-trips every answer. Opening asks first, and Escape changes nothing. An attack string in a saved answer shows as plain text. Files that aren't JSON, come from another app, have no known answers, have only wrong types or over-long answers, are over 100 KB, are empty or use a newer format are refused with nothing changed. In a mixed file only valid values are used, and a `__proto__` key changes nothing. No console errors and no requests to other sites.
 - **OWASP ZAP 2.17.0 active scan** (November 8, 2026, local copy): no active-scan alerts. Its passive alerts were the security headers a local test server doesn't send (they're set in `app/_headers` for Cloudflare) and two false alarms.
 - **AI-assisted code review** (November 8, 2026, Claude Code, as a second opinion to Semgrep): no code problems. Three Informational hardening points in `app/_headers`. Two are fixed: the unused `data:` was removed from `img-src`, and `Cross-Origin-Opener-Policy: same-origin` was added (checked locally with the headers applied: no policy violations, and printing and copying still work). The third, `style-src 'unsafe-inline'`, was reviewed and left as it is, with the reasons recorded: every typed answer is escaped, and the site's other rules stop styles from loading anything from another site, so removing it (moving all the CSS into separate files) wasn't worth the risk of breaking the print layouts. All three were re-tested on the live site (November 10): the two fixes are in place, and the third is unchanged, as accepted.
 - **Live site header and HTTPS scans** (November 11, 2026, on Cloudflare): SecurityHeaders.com A+; Mozilla HTTP Observatory A+ (125, 12 of 12 tests passed); Qualys SSL Labs A+ on all four servers (TLS 1.2 and 1.3 only); Google CSP Evaluator, no high-severity findings.
@@ -144,8 +148,8 @@ Testing for version 1.0.0 is complete. Version 1.1.0 changes only page text, the
 
 1. Open the live site (https://nonprofit-policy-builder.pages.dev). No sign-up, download or login.
 2. Watch the two-minute walkthrough video at the top of the page, then open **Before you start** to see what information to gather first.
-3. Replace the example organization's answers with your own. **Clear all** beside "Your organization" or "How you work" removes the sample answers in that section in one click. Every question is optional; anything left blank shows as a dash or a line to fill in later. Pin the tab so it's harder to close by accident.
-4. Review each document, then copy or print them, and finish in one sitting. If a document still has a sample answer in it, the app lists those answers first, so you can change them or carry on anyway.
+3. Replace the example organization's answers with your own. To finish another time, use **Export answers** under "Finish later", then **Import answers** when you come back. **Clear all** beside "Your organization" or "How you work" removes the sample answers in that section in one click. Every question is optional; anything left blank shows as a dash or a line to fill in later. Pin the tab so it's harder to close by accident.
+4. Review each document, then copy or print them. If a document still has a sample answer in it, the app lists those answers first, so you can change them or continue anyway.
 5. Edit the documents in Word or Google Docs, have your board approve them, and share them with your team. Keep the Incident Contact List confidential.
 
 ## Download the app
@@ -161,7 +165,7 @@ You can keep your own copy of the app on your computer. It's free, needs no inst
 
 A downloaded copy doesn't update itself. To check for a newer version, compare the version number in the app's footer with the [latest release](../../releases/latest).
 
-Your answers are not saved in a downloaded copy either, so finish in one sitting. The site's security settings don't apply to a copy on your computer, because they are sent by the web host. The app still never saves your answers or sends them over the internet.
+The app doesn't save your answers in a downloaded copy either, but you can save them to a file to finish later. The site's security settings don't apply to a copy on your computer, because they are sent by the web host. The app still never saves your answers or sends them over the internet.
 
 ## Running it locally
 

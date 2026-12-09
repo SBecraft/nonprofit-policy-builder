@@ -59,7 +59,7 @@ header.top{margin-bottom:24px}
 }
 @media (max-width:860px){.walk{width:100%}}
 .eyebrow{font-family:var(--f-mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
-header.top .eyebrow{font-family:var(--f-label);font-size:14px;letter-spacing:0;text-transform:none} /* the page's own top line; the documents keep theirs */
+header.top .eyebrow{font-family:var(--f-label);font-size:14px;letter-spacing:0;text-transform:none;padding-left:42px} /* the page's own top line; the documents keep theirs. The padding lines it up with the title text, past the mark */
 .eyebrow.pages{display:flex;justify-content:space-between;align-items:baseline;gap:16px} /* Incident Contact List: "# of #" at the right margin */
 .pageno{flex:none;white-space:nowrap}
 .pagetwo{margin-top:28px;padding-top:14px;border-top:1px dashed var(--line)} /* Incident Contact List page 2; a new page in print */
@@ -91,9 +91,17 @@ a:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius
 fieldset:has(> .clear-all){position:relative}
 .clear-all{position:absolute;top:-31px;right:0;font-size:15px;font-family:var(--f-display);color:var(--accent);background:none;border:0;padding:0;cursor:pointer;text-decoration:underline}
 .clear-all:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+/* "Finish later": save the answers to a file or open a saved one. Its own titled block under How to use, with a section divider below */
+.finish{margin-top:4px;padding:16px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)} /* dividers above and below; outside them the spacing matches the section dividers (24px before the top line, 26px after the bottom one), inside it is a tighter 16px, since this is a helper band, not a question section; lines up with the section headings */
+.finish + fieldset{margin-top:6px}
+.finish h2{font-family:var(--f-display);font-size:15px;color:var(--accent);margin:0 0 8px}
+.finish .hint{margin:8px 0 0}
+.finish .hint + .hint{margin-top:4px} /* the explanation, then the privacy note on its own line */
+.file-btns{margin:0;display:flex;flex-wrap:wrap;gap:8px}
+.file-btns.end{justify-content:center}
+.btn.small{font-size:13px;padding:4px 12px}
 header.top .brand-row{display:flex;gap:12px;align-items:center;margin:4px 0 6px}
 header.top .brand-row h1{margin:0}
-header.top .eyebrow{padding-left:42px} /* lines up with the title text, past the mark */
 .brand-mark{width:30px;height:30px;flex-shrink:0} /* the same drawing as favicon.svg; change both together */
 .bm-bg{fill:var(--mark-bg)}.bm-page{fill:var(--mark-page)}.bm-fold{fill:var(--mark-fold)}.bm-check{fill:none;stroke:var(--mark-bg);stroke-width:6.5;stroke-linecap:round;stroke-linejoin:round}
 @media (max-width:640px){header.top .eyebrow{padding-left:0}}
@@ -106,7 +114,7 @@ form.q{background:var(--panel);border:1px solid var(--line);border-radius:10px;p
 .btn.more{position:fixed;transform:translateX(-50%);z-index:5;height:36px;padding:0 14px;white-space:nowrap;border-radius:999px;box-shadow:0 2px 8px rgba(0,0,0,.25);visibility:hidden}
 .btn.more.show{visibility:visible}
 @media (max-width:860px){form.q{position:static;max-height:none;overflow-y:visible}}
-.howto{border-left:3px solid var(--accent);padding:2px 0 2px 12px;margin-bottom:20px;font-size:14px}
+.howto{border-left:3px solid var(--accent);padding:2px 0 2px 12px;font-size:14px}
 .howto h2{font-family:var(--f-display);font-size:15px;color:var(--accent);margin:0 0 6px}
 .howto ol{margin:0;padding-left:1.2em}
 .howto li{margin:4px 0}
@@ -366,10 +374,11 @@ footer.foot{border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
             <li><strong>Can't use a website at work, or want the most privacy?</strong> You can download the app and run it on your own computer. See <a href="how.html#download" target="_blank" rel="noopener">Download the app</a>.</li>
           </ul>
           <h2>Your answers are not saved</h2>
-          <p>Everything you type stays in this browser tab only. <strong>Closing or refreshing the tab erases it.</strong> Plan to finish in one sitting, or copy or print what you have before you stop.</p>
+          <p>Everything you type stays in this browser tab only. <strong>Closing or refreshing the tab erases it.</strong> To finish later, use "Export answers" under "Finish later" at the top of the questionnaire (or at its bottom), then "Import answers" when you come back. Or copy or print what you have before you stop.</p>
           <ul>
             <li><strong>Pin this tab</strong> so it's harder to close by accident: right-click the tab and choose "Pin".</li>
             <li><strong>If you try to close or refresh the page after typing,</strong> your browser will ask you to confirm first.</li>
+            <li><strong>An exported answers file holds names, phone numbers and email addresses.</strong> The app doesn't keep a copy, and the file never leaves your computer unless you move it. Keep it with the documents, in your organization's storage, and delete copies you don't need.</li>
             <li><strong>Printing opens in a separate tab.</strong> Print from there, then close that tab. Your answers will still be here.</li>
             <li><strong>When you print, copy or save, keeping the documents safe is up to you.</strong> This app can’t protect them once they leave this page. Use a trusted network (not public Wi-Fi), a printer you trust and your organization’s storage. Shared printers and folders that copy to the cloud, like OneDrive, Google Drive or Dropbox, may keep a copy. Pick up printouts right away, and save only to your organization’s account, not a personal one.</li>
           </ul>
@@ -425,13 +434,20 @@ footer.foot{border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
       <div class="howto">
         <h2>How to use this page</h2>
         <ol>
-          <li><strong>Delete the sample answers</strong> and type in your own or leave blank. "Clear all" beside "Your organization" or "How you work" removes them in one click.</li>
-          <li><strong>Fill this out once, down to the last question.</strong> All twelve documents fill in for you as you type. Every question is optional, so skip any you can't answer and fill in the blank later.</li>
-          <li><strong>Print or copy.</strong> Use "Print" or "Copy" for the document on screen, or "More" for some or all of them. If a sample answer is still in a document, you'll get a reminder first and can go back and change it.</li>
-          <li><strong>Fill in any blanks.</strong> Some details aren't asked for here. Add them after you copy or save the documents into your own files ("Print" can save a PDF, which you can fill in with a PDF editor), or write them on the printout. In Word or Google Docs, you can also add or remove table rows.</li>
+          <li><strong>Replace the sample answers</strong> with your own, or leave them blank. "Clear all" beside a section empties it in one click.</li>
+          <li><strong>Fill it out once, to the last question.</strong> All twelve documents update as you type. Every question is optional.</li>
+          <li><strong>Print or copy</strong> the document on screen, or use "More" for several. You'll be reminded of any sample answers left in.</li>
+          <li><strong>Fill in any blanks</strong> in your own copy: in Word or Google Docs (where you can add table rows), a PDF editor, or on the printout.</li>
           <li><strong>Know the terms.</strong> By using this app, you agree to the <a href="how.html#terms" target="_blank" rel="noopener">Terms&nbsp;of&nbsp;Use</a>.</li>
         </ol>
       </div>
+      <section class="finish" aria-labelledby="finishHead">
+        <h2 id="finishHead">Finish later</h2>
+        <p class="file-btns"><button type="button" class="btn small" id="saveAns">Export answers</button><button type="button" class="btn small" id="openAns">Import answers</button></p>
+        <p class="hint">Export a file to keep your answers, and import it later to continue.</p>
+        <p class="hint">The file holds names and contact details, so keep it private.</p>
+        <input type="file" id="ansFile" accept=".json,application/json" hidden>
+      </section>
       <fieldset>
         <legend>Your organization</legend>
         <button type="button" class="clear-all" id="clearOrg">Clear all</button>
@@ -503,6 +519,7 @@ footer.foot{border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
         <label class="tg"><input type="checkbox" id="clients" checked><span>We keep records about people we serve<small>Such as client intake forms, household details or case notes.</small></span></label>
         <label class="tg" id="paperClientsRow"><input type="checkbox" id="paperClients" checked><span>We keep paper client records<small>Paper intake forms or files.</small></span></label>
       </fieldset>
+      <p class="file-btns end"><button type="button" class="btn small" id="saveAnsEnd">Export answers</button></p>
       <p class="totop"><a href="#top">Back to top ↑</a></p>
       <button class="btn primary more" type="button" id="moreQ" tabindex="-1">More questions below ▾</button>
     </form>
@@ -581,6 +598,29 @@ footer.foot{border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
     <div class="ask-btns">
       <button type="submit" class="btn" value="back" autofocus>Go back and change</button>
       <button type="button" class="btn primary" id="sampleGo">Print anyway</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- asks before an imported answers file replaces the questionnaire (app.js fills in the file name) -->
+<dialog class="ask" id="openAsk" aria-labelledby="openAskTitle" aria-describedby="openAskText">
+  <form method="dialog">
+    <h2 id="openAskTitle">Replace your current answers?</h2>
+    <p id="openAskText">The answers in this file will replace everything in the questionnaire. Answers you haven't saved will be lost.</p>
+    <div class="ask-btns">
+      <button type="submit" class="btn" value="cancel" autofocus>Cancel</button>
+      <button type="submit" class="btn primary" value="open">Replace answers</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- shown when a chosen file can't be opened as saved answers; nothing is changed -->
+<dialog class="ask" id="fileErr" aria-labelledby="fileErrTitle" aria-describedby="fileErrText">
+  <form method="dialog">
+    <h2 id="fileErrTitle">This file can't be opened</h2>
+    <p id="fileErrText">It isn't an answers file exported from the Nonprofit Policy Builder, or it is damaged. Nothing was changed.</p>
+    <div class="ask-btns">
+      <button type="submit" class="btn primary" value="ok" autofocus>OK</button>
     </div>
   </form>
 </dialog>

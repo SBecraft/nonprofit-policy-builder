@@ -178,9 +178,18 @@ th{font-family:var(--f-label);font-size:13px;color:var(--muted);font-weight:600}
       <li>Your answers exist only in the open browser tab while you use it.</li>
       <li>The app does not use cookies, local storage or any other browser storage.</li>
       <li><strong>Closing the tab, refreshing it or leaving the page erases your answers.</strong> If you try to close or refresh after typing, your browser will ask you to confirm.</li>
-      <li>To keep your work, copy the documents into Word or Google Docs, or print them, before you close the tab.</li>
+      <li>To keep your work, save your answers to a file (below), or copy the documents into Word or Google Docs or print them, before you close the tab.</li>
     </ul>
     <p>Tip: pin the tab (right-click the tab and choose "Pin") so it's harder to close by accident.</p>
+
+    <h3 id="save-answers">Exporting your answers to finish later</h3>
+    <p>Export a file to keep your answers, and import it later to continue. <strong>Export answers</strong>, under "Finish later" at the top of the questionnaire (and again at its bottom), downloads a small file with every answer, named like <code>policy-builder-answers-2026-12-08.json</code>. When you come back, choose <strong>Import answers</strong> and pick the file. The app asks before it replaces what is on screen.</p>
+    <ul>
+      <li>The file is made on your computer and goes wherever your browser puts downloads. Nothing is sent over the internet, and the app keeps no copy.</li>
+      <li>Importing a file reads it on your computer too. The app reads only the answers it knows, checks each one, and ignores anything else. A damaged or changed file is refused, and nothing on screen changes.</li>
+      <li><strong>The file holds names, phone numbers and email addresses.</strong> Keep it like the documents: in your organization's storage, not a personal cloud folder or the Downloads folder of a shared computer. Delete copies you no longer need.</li>
+      <li>It works the same in the downloaded copy of the app.</li>
+    </ul>
 
     <h3>Nothing is sent over the internet</h3>
     <ul>
@@ -224,7 +233,7 @@ th{font-family:var(--f-label);font-size:13px;color:var(--muted);font-weight:600}
     <ul>
       <li><strong>Print</strong> opens the document you're viewing in a separate tab and starts printing there. That tab closes by itself when you finish or cancel printing; your answers stay in the original tab. While the print tab is open, the original tab shows a “Printing in Progress” message and the documents can’t be used, because browsers won’t copy while the print tab is open. The message goes away by itself when the print tab closes. If your browser blocks new tabs, it prints from the same tab instead.</li>
       <li><strong>More</strong> lets you print or copy any combination of the twelve documents. Each printed document starts on a new page.</li>
-      <li><strong>Sample answers are caught first.</strong> If a document you print or copy still has one of the sample answers the page came with, such as “Riverbend Community Pantry (example)”, a box lists them. Choose <strong>Go back and change</strong> to fix them, or <strong>Print anyway</strong> or <strong>Copy anyway</strong> to carry on. Nothing is saved or sent.</li>
+      <li><strong>Sample answers are caught first.</strong> If a document you print or copy still has one of the sample answers the page came with, such as “Riverbend Community Pantry (example)”, a box lists them. Choose <strong>Go back and change</strong> to fix them, or <strong>Print anyway</strong> or <strong>Copy anyway</strong> to continue. Nothing is saved or sent.</li>
       <li><strong>Copying</strong> keeps headings, tables and other formatting when you paste into Word or Google Docs.</li>
       <li><strong>If Copy is blocked.</strong> Some browsers block copying. If that happens, the document is selected for you: press Ctrl+C (Cmd+C on a Mac) to copy it, then paste it as usual.</li>
       <li>To save a PDF, choose "Save as PDF" in the print dialog.</li>
@@ -282,12 +291,13 @@ th{font-family:var(--f-label);font-size:13px;color:var(--muted);font-weight:600}
       <li>a check for third-party code (dependencies)</li>
       <li>automatic code scanning each time the code changes</li>
     </ul>
-    <p><strong>Done (November 8 to 11, 2026):</strong></p>
+    <p><strong>Done (November 8 to December 8, 2026):</strong></p>
     <ul>
       <li><strong>Dependency check (November 8, 2026).</strong> The app uses no third-party code, libraries, fonts or packages, so there are no outside parts to scan for weaknesses or keep up to date.</li>
       <li><strong>Source code scan (November 8, 2026).</strong> Semgrep, an automated code scanner, ran 130 security rules and found nothing. Every place the code adds text to the page was also checked by hand: everything you type is made safe first.</li>
       <li><strong>Automatic code scanning (since November 10, 2026).</strong> GitHub's CodeQL scanner checks the app's code each time it changes, and once a week. Its first scan, on November 10, found nothing. GitHub also warns if an outside package with known weaknesses is ever added (there are none today), and blocks passwords and keys from being uploaded by mistake.</li>
       <li><strong>Script injection (November 8, 2026).</strong> Five well-known attack strings were typed into each of the 14 text boxes and checked in all twelve documents, the print tab and copied text. None ran; each one showed up as plain text. Run again on December 5, 2026, after the document version box was added (15 text boxes), with the same result.</li>
+      <li><strong>Saved answers files (December 8, 2026).</strong> Files with attack strings, unknown answers, wrong kinds of values, answers that were too long, damaged text and a newer format were opened in the app, under the live site's security settings. Attack strings showed up as plain text, bad values were ignored, broken files were refused with nothing changed, and nothing was sent anywhere.</li>
       <li><strong>Automated attack scan (November 8, 2026).</strong> OWASP ZAP, a free security scanner, attacked a copy of the app on a test computer and found no weaknesses in the app.</li>
       <li><strong>AI-assisted code review (November 8, 2026).</strong> A second review of the code found no problems. It did suggest three small ways to tighten the site's security settings. Two have been made. The third was reviewed and left as it is, because the risk is very low and changing it could break the printed layouts. All three were re-tested on the live site on November 10, and the two changes are in place.</li>
       <li><strong>Security settings on the live site (November 11, 2026).</strong> Free scanners checked the site's security settings and its encrypted connection on Cloudflare. It scored A+ on SecurityHeaders.com, Mozilla HTTP Observatory and Qualys SSL Labs, and Google's CSP Evaluator found no serious problems.</li>
