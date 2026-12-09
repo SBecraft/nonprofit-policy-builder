@@ -73,6 +73,8 @@ After gathering information about their organization, nonprofits answer a few qu
 
 **Nonprofit-specific content** that corporate templates usually miss: gift-card and bank-change scams that impersonate the executive director, the 501(c)(3) limit on political activity, view-only, time-limited volunteer access, board members kept in scope, calling the cyber insurer before outside help, and reporting to the FBI (ic3.gov) and CISA.
 
+**Free and low-cost help.** The help page ("How this app works") also lists free and low-cost help for nonprofits, such as donated software and free security scans.
+
 ## Works on any device
 
 - **Computers, tablets and phones.** The app works in any up-to-date browser. On a phone or a narrow window, the questions sit above the document and the whole page scrolls, and wide tables turn into stacked cards. It has been checked on an iPhone. For printing and editing the documents, a computer is easier.
