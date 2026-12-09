@@ -201,7 +201,7 @@ nonprofit-policy-builder/
 │   ├── apple-touch-icon.png                      # Home-screen icon for iPhone and iPad
 │   ├── Nonprofit_Policy_Builder_Walkthrough.mp4  # Two-minute video on how to use the page
 │   └── walkthrough-poster.jpg                    # Still image shown on the video before it plays
-├── .github/ISSUE_TEMPLATE/
+├── .github/ISSUE_TEMPLATE/                       # Forms GitHub shows when someone opens an issue
 │   └── problem-report.md                         # Form for reporting a problem on GitHub
 ├── assets/                                       # Images and pages used by this README
 │   ├── app-screenshot.png                        # The first screen, shown at the top of this file
