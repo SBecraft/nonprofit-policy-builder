@@ -8,7 +8,7 @@
     <td><a href="https://nonprofit-policy-builder.pages.dev">nonprofit-policy-builder.pages.dev</a></td>
     <td rowspan="4" valign="middle" align="center"><a href="#terms-of-use">Terms of Use</a></td>
   </tr>
-  <tr><td><strong>Version</strong></td><td>1.2.0</td></tr>
+  <tr><td><strong>Version</strong></td><td>1.3.0</td></tr>
   <tr><td><strong>Download</strong></td><td><a href="#download-the-app">Get the app</a></td></tr>
   <tr><td><strong>Report</strong></td><td><a href="../../issues">A problem</a> · <a href="SECURITY.md">A security flaw in the app</a></td></tr>
 </table>
@@ -142,7 +142,7 @@ The app is a security tool, so it follows the practices it recommends:
 - **Lighthouse Best Practices** (November 11, 2026): 100 on Cloudflare. Its unscored notes suggest Trusted Types, an extra browser protection for how the page inserts HTML. It was reviewed and accepted as an Informational point, since it isn't a current weakness: every typed answer is already escaped.
 - **Re-run after the changes** (November 10, 2026, local copy): ESLint and HTMLHint clean; Stylelint only the reviewed rule-order warnings; Semgrep 0 findings; script injection 70 of 70; ZAP active scan, no attack alerts. The changes since the first round were also reviewed, with no security problems found.
 
-Testing for version 1.0.0 is complete. Version 1.1.0 changes only page text, the security headers and the video, not the app's code (`app.js` is unchanged); the live-site tests were repeated on Cloudflare on November 11, 2026. Version 1.2.0 adds the optional document version, numeric dates and screen polish; the script injection test was re-run for it on December 5, 2026 (above), and the live-site tests were not repeated. GitHub's CodeQL scanning keeps checking the code after each change.
+Testing for version 1.0.0 is complete. Version 1.1.0 changes only page text, the security headers and the video, not the app's code (`app.js` is unchanged); the live-site tests were repeated on Cloudflare on November 11, 2026. Version 1.2.0 adds the optional document version, numeric dates and screen polish; the script injection test was re-run for it on December 5, 2026 (above), and the live-site tests were not repeated. Version 1.3.0 adds exporting and importing answers, the free and low-cost help list, and white documents in dark mode; on December 9, 2026, the script injection test (75 of 75 checks, and 5 of 5 through print and copy), the saved answers file test (28 of 28, from the file and under the live site's security headers), the sample-answer and printing box checks and the one-page print check were re-run, and the live-site tests were not repeated. GitHub's CodeQL scanning keeps checking the code after each change.
 
 **Found a problem?** Please report it privately. See [SECURITY.md](SECURITY.md).
 
@@ -159,11 +159,11 @@ Testing for version 1.0.0 is complete. Version 1.1.0 changes only page text, the
 You can keep your own copy of the app on your computer. It's free, needs no installation and works without an internet connection. Use this if your organization doesn't allow staff to use websites or online tools for this kind of work.
 
 1. Go to the [latest release](../../releases/latest).
-2. Under **Assets**, download **`nonprofit-policy-builder-<version>.zip`** (for example, `nonprofit-policy-builder-1.2.0.zip`). It holds only the app, plus the LICENSE and NOTICE files. You don't need the **Source code** files that GitHub adds to every release.
+2. Under **Assets**, download **`nonprofit-policy-builder-<version>.zip`** (for example, `nonprofit-policy-builder-1.3.0.zip`). It holds only the app, plus the LICENSE and NOTICE files. You don't need the **Source code** files that GitHub adds to every release.
 3. Unzip the file.
 4. Open the `app` folder and double-click `index.html`. The app opens in your browser.
 
-**Optional: check the download.** Each release lists the zip's SHA-256 hash. If your copy's hash matches, the file hasn't been changed. On Windows, run `certutil -hashfile nonprofit-policy-builder-1.2.0.zip SHA256` in Command Prompt; on a Mac, run `shasum -a 256 nonprofit-policy-builder-1.2.0.zip` in Terminal.
+**Optional: check the download.** Each release lists the zip's SHA-256 hash. If your copy's hash matches, the file hasn't been changed. On Windows, run `certutil -hashfile nonprofit-policy-builder-1.3.0.zip SHA256` in Command Prompt; on a Mac, run `shasum -a 256 nonprofit-policy-builder-1.3.0.zip` in Terminal.
 
 A downloaded copy doesn't update itself. To check for a newer version, compare the version number in the app's footer with the [latest release](../../releases/latest).
 
