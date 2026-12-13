@@ -6,7 +6,7 @@
   <tr>
     <td><strong>Live site</strong></td>
     <td><a href="https://nonprofit-policy-builder.pages.dev">nonprofit-policy-builder.pages.dev</a></td>
-    <td rowspan="4" valign="middle" align="center"><a href="#terms-of-use">Terms of Use</a></td>
+    <td rowspan="4" valign="middle" align="center"><a href="TERMS.md">Terms of Use</a></td>
   </tr>
   <tr><td><strong>Version</strong></td><td>1.3.0</td></tr>
   <tr><td><strong>Download</strong></td><td><a href="#download-the-app">Get the app</a></td></tr>
