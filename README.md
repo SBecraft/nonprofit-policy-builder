@@ -212,7 +212,8 @@ nonprofit-policy-builder/
 ├── LICENSE                                       # Who may use the software and how
 ├── NOTICE                                        # Third-party, framework and legal notices
 ├── README.md                                     # This file
-└── SECURITY.md                                   # How to report a security problem
+├── SECURITY.md                                   # How to report a security problem
+└── TERMS.md                                      # The Terms of Use on their own
 ```
 
 ## How it was built
