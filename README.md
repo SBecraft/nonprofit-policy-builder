@@ -149,7 +149,7 @@ Testing for version 1.0.0 is complete. Version 1.1.0 changes only page text, the
 ## Using the app
 
 1. Open the live site (https://nonprofit-policy-builder.pages.dev). No sign-up, download or login.
-2. Watch the two-minute walkthrough video at the top of the page, then open **Before you start** to see what information to gather first.
+2. Watch the three-minute walkthrough video at the top of the page, then open **Before you start** to see what information to gather first.
 3. Replace the example organization's answers with your own. To finish another time, use **Export answers** under "Finish later", then **Import answers** when you come back. **Clear all** beside "Your organization" or "How you work" removes the sample answers in that section in one click. Every question is optional; anything left blank shows as a dash or a line to fill in later. Pin the tab so it's harder to close by accident.
 4. Review each document, then copy or print them. If a document still has a sample answer in it, the app lists those answers first, so you can change them or continue anyway.
 5. Edit the documents in Word or Google Docs, have your board approve them, and share them with your team. Keep the Incident Contact List confidential.
@@ -199,7 +199,7 @@ nonprofit-policy-builder/
 │   ├── favicon.ico                               # Browser tab icon
 │   ├── favicon.svg                               # Browser tab icon, as a drawing that stays sharp at any size
 │   ├── apple-touch-icon.png                      # Home-screen icon for iPhone and iPad
-│   ├── Nonprofit_Policy_Builder_Walkthrough.mp4  # Two-minute video on how to use the page
+│   ├── Nonprofit_Policy_Builder_Walkthrough.mp4  # Three-minute video on how to use the page
 │   └── walkthrough-poster.jpg                    # Still image shown on the video before it plays
 ├── .github/ISSUE_TEMPLATE/                       # Forms GitHub shows when someone opens an issue
 │   └── problem-report.md                         # Form for reporting a problem on GitHub
